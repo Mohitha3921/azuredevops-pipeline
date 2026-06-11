@@ -1,0 +1,85 @@
+ 1  curl https://get.docker.com/ | bash
+    2  docker --version
+    3  curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+    4  ls
+    5  chmod 777 kubectl
+    6  ls
+    7  mv kubectl /usr/local/bin/
+    8  ls /usr/local/bin/
+    9  curl -fsSL 'https://azurecliprod.blob.core.windows.net/$root/deb_install.sh' | sudo bash
+   10  az login
+   11  az account set --subscription 0f68b901-53b1-4372-b02c-440a973bdbb0
+   12  az aks get-credentials --resource-group Test --name prod-cluster --overwrite-existing
+   13  kubectl get nodes
+   14  mkdir aks-devops-practice
+   15  cd aks-devops-practice
+   16  nano index.html
+   17  nano dockerfile
+   18  docker build -t myapp:v1 .
+   19  docker run -d -p 8080:80 myapp:v1
+   20  docker build -t mohitha28/app:v1
+   21* d -p 8080:80 mya
+   22  docker run -d -p 8000:80 myapp:v1
+   23  docker  images
+   24  docker login
+   25  docker images
+   26  docker tag myapp:v1 mohitha28/myapp:v1
+   27  docker push mohitha28/myapp:v1
+   28  nano deployment.yaml
+   29  kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/cloud/deploy.yaml
+   30  kubectl get pods -n ingress-nginx
+   31  kubectl get svc -n ingress-nginx
+   32  nano service.yaml
+   33  kubectl apply -f service.yaml
+   34  nano ingress.yaml
+   35  kubectl apply -f ingress.yaml
+   36  kubectl get ingress
+   37  kubectl get pods
+   38  kubectl get pods -n default
+   39  kubectl get ns
+   40  kubectl apply -f deployment.yaml
+   41  kubectl get pods
+   42  git init
+   43  git status
+   44  git add .
+   45  git status
+   46  git commit -m "initial commit"
+   47  git remote add origin https://mahi3921@dev.azure.com/mahi3921/couchbase/_git/aks-devops-practice
+   48  git branch -M main
+   49  git push -u origin main
+   50  git remote remove origin
+   51  git remote add origin https://dev.azure.com/mahi3921/couchbase/_git/aks-devops-practice
+   52  git push -u origin main
+   53  git pull origin main
+   54  git status
+   55  git push origin main --force
+   56  nano azurepipeline.yaml
+   57  nano deployment.yaml
+   58  git add .
+   59  git status
+   60  git commit -m "pipeline added"
+   61  git status
+   62  git push
+   63  git push -u origin main
+   64  ls
+   65  nano azurepipeline.yaml
+   66  git add .
+   67  git commit -m "updated k8s service connection"
+   68  git push -u origin main
+   69  mv dockerfile Dockerfile
+   70  ls
+   71  git status
+   72  git add .
+   73  git commit -m "fixed dockerfile name"
+   74  git push -u origin main
+   75  kubectl get pods
+   76  kubectl get svc
+   77  ls
+   78  cat index.html
+   79  cat Dockerfile
+   80  cat deployment.yaml
+   81  cat service.yaml
+   82  ls
+   83  cat ingress.yaml
+   84  cat azurepipeline.yaml
+   85  history
